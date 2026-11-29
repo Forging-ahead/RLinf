@@ -887,6 +887,19 @@ def test_prepare_maniskill_tasks(tmp_path, custom_catalog):
     }
 
 
+@pytest.mark.parametrize("catalog", [[], {}, {"tasks": {}}, {"tasks": ["PickCube-v1"]}])
+def test_maniskill_catalog_requires_task_map(tmp_path, catalog):
+    path = tmp_path / "catalog.json"
+    path.write_text(json.dumps(catalog))
+    script = (
+        Path(__file__).resolve().parents[2] / "examples/agent/rpent/prepare_tasks.py"
+    )
+    with pytest.raises(ValueError, match="nonempty tasks map"):
+        runpy.run_path(str(script))["write_maniskill_tasks"](
+            SimpleNamespace(maniskill_catalog=path)
+        )
+
+
 def test_prepare_robolab_tasks(tmp_path) -> None:
     import subprocess
 

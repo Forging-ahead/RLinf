@@ -237,9 +237,10 @@ def write_maniskill_tasks(args: argparse.Namespace) -> None:
     """Expand the ManiSkill task descriptions over the requested seeds."""
     source = args.maniskill_catalog
     raw = source.read_bytes()
-    tasks = json.loads(raw)["tasks"]
-    if not tasks:
-        raise ValueError("maniskill requires at least one task.")
+    catalog = json.loads(raw)
+    tasks = catalog.get("tasks") if isinstance(catalog, dict) else None
+    if not isinstance(tasks, dict) or not tasks:
+        raise ValueError("ManiSkill catalog requires a nonempty tasks map.")
     seeds = parse_seeds(args.seeds)
     rows = []
     for name, prompt in sorted(tasks.items()):
