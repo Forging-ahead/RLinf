@@ -853,7 +853,7 @@ def test_prepare_maniskill_tasks(tmp_path, custom_catalog):
         catalog.write_text(json.dumps({"tasks": {"PickCube-v1": "Pick up the cube."}}))
         arguments = ["--maniskill-catalog", str(catalog)]
     goals = json.loads(catalog.read_bytes())["tasks"]
-    assert len(goals) == (1 if custom_catalog else 19)
+    assert len(goals) == (1 if custom_catalog else 22)
     subprocess.run(
         [
             sys.executable,
