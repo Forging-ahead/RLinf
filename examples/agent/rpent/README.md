@@ -202,7 +202,7 @@ The issues below are **general, recurring failure modes** when scaling multimoda
 
 The catalog contains one goal instruction per [ManiSkill task](https://github.com/mani-skill/ManiSkill/tree/v3.0.0b22/mani_skill/envs/tasks), matching the instructions in RPent.
 
-Prepare the 25 RGB-D tasks from the RLinf catalog:
+Prepare the 19 RGB-D tasks for single-arm and dual-arm gripper manipulators from the RLinf catalog:
 
 ```bash
 python examples/agent/rpent/prepare_tasks.py \
